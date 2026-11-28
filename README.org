@@ -1,0 +1,50 @@
+#+title: Readme
+
+* Emulation vs Simulation
+Remember that any hardware or software machine can be described by
+separating the interface from the implementation
+
+#+begin_example
+Interface
+---------
+Implementation
+#+end_example
+
+In the context of hardware and software systems, there is an
+important distinction between ~emulation~ and ~simulation~ :
+
++ *Emulation*
+  Focuses on replicating the behaviour of a hardware so that the software
+  designed for it can run on it unmodified.
+
++ *Simulation*
+  Focuses on modeling the precise behaviour of a system so that it
+  can be properly studied in all it's detail.
+
+  Simulation is often used when studying physical phenomena through
+  through software programs.
+
+The CHIP-8 focuses on ~emulation~.
+
+* The CHIP-8 Project
+The ~CHIP-8~ is a virtual machine and interpreted language developed
+in the 1970s in order to run games on microcomputers such as the
+~COSMAC VAP~.
+
+Here follows the bytes for a single program for the CHIP-8
+
+
+* TODO Implementation of CHIP-8 emulator in C [4/7]
+The CHIP-8 is made up of the following components:
+
++ [X] Memory
++ [X] Register
++ [X] Stack
++ [X] Timers
++ [ ] Input
++ [ ] Display
++ [ ] Instruction Set
+
+To implement CHIP-8 interpreter, you will need to understand
+how to implement each of the components in the programming language
+of your choice.

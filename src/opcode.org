@@ -1,0 +1,43 @@
+#+title: Opcode
+
+Here’s the **classic CHIP-8 instruction set**. Each opcode is 2 bytes. In the notation below, `X` and `Y` are register numbers (`0`–`F`), `NN` is an 8-bit value, `NNN` is a 12-bit address, and `N` is a 4-bit value. <citation src="1"></citation>
+
+| Opcode | What it does                                                                            |
+|---     | ---                                                                                     |
+| `0NNN` | Calls a legacy machine-code routine at `NNN`; most modern CHIP-8 programs don’t use it. |
+| `00E0` | Clears the display.                                                                     |
+| `00EE` | Returns from a subroutine.                                                              |
+| `1NNN` | Jumps to address `NNN`.                                                                 |
+| `2NNN` | Calls a subroutine at `NNN`.                                                            |
+| `3XNN` | Skips the next instruction if `VX == NN`.                                               |
+| `4XNN` | Skips the next instruction if `VX != NN`.                                               |
+| `5XY0` | Skips the next instruction if `VX == VY`.                                               |
+| `6XNN` | Sets `VX = NN`.                                                                         |
+| `7XNN` | Adds `NN` to `VX`; does not change `VF` for carry.                                      |
+| `8XY0` | Sets `VX = VY`.                                                                         |
+| `8XY1` | Sets `VX = VX OR VY`.                                                                   |
+| `8XY2` | Sets `VX = VX AND VY`.                                                                  |
+| `8XY3` | Sets `VX = VX XOR VY`.                                                                  |
+| `8XY4` | Adds `VY` to `VX`; `VF` is 1 on carry, otherwise 0.                                     |
+| `8XY5` | Subtracts `VY` from `VX`; `VF` is 1 if no borrow, otherwise 0.                          |
+| `8XY6` | Shifts `VX` right by 1; `VF` gets its least-significant bit before shifting.            |
+| `8XY7` | Sets `VX = VY - VX`; `VF` is 1 if no borrow, otherwise 0. |
+| `8XYE` | Shifts `VX` left by 1; `VF` gets its most-significant bit before shifting. |
+| `9XY0` | Skips the next instruction if `VX != VY`. |
+| `ANNN` | Sets `I = NNN`. |
+| `BNNN` | Jumps to `NNN + V0`. |
+| `CXNN` | Sets `VX` to a random byte bitwise-ANDed with `NN`. |
+| `DXYN` | Draws an `N`-row, 8-pixel-wide sprite at `(VX, VY)` from memory starting at `I`; `VF` indicates pixel collision. |
+| `EX9E` | Skips the next instruction if the key represented by `VX` is pressed. |
+| `EXA1` | Skips the next instruction if the key represented by `VX` is not pressed. |
+| `FX07` | Sets `VX` to the delay timer. |
+| `FX0A` | Waits for a key press, then stores its key value in `VX`. |
+| `FX15` | Sets the delay timer to `VX`. |
+| `FX18` | Sets the sound timer to `VX`. |
+| `FX1E` | Adds `VX` to `I`. |
+| `FX29` | Sets `I` to the address of the small font sprite for the character in `VX`. |
+| `FX33` | Stores the hundreds, tens, and ones digits of `VX` in memory at `I`, `I+1`, and `I+2`. |
+| `FX55` | Stores `V0` through `VX` in memory starting at `I`. |
+| `FX65` | Loads `V0` through `VX` from memory starting at `I`. |
+
+A couple of details can vary between CHIP-8 interpreters, especially the shift instructions (`8XY6`, `8XYE`) and whether `I` changes after `FX55`/`FX65`. Choose one behavior and keep it consistent for the CHIP-8 variant you’re targeting. <citation src="1,2"></citation>

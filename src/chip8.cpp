@@ -248,6 +248,86 @@ void CHIP8::cycle() {
     }
   } break;
 
+  case 0xE000: {
+    if ((opcode & 0x00FF) == 0x009E) {
+      const std::uint8_t key = V[x];
+
+      if (key < keys.size() && keys[key]) {
+        pc += 2;
+      }
+    }
+
+    if ((opcode & 0x00FF) == 0x00A1) {
+      const std::uint8_t key = V[x];
+
+      if (key < keys.size() && !keys[key]) {
+        pc += 2;
+      }
+    }
+  } break;
+
+  case 0xF000: {
+
+    if ((opcode & 0x000F) == 0x0007) {
+      V[x] = delay_timer;
+    }
+    if ((opcode & 0x000F) == 0x000A) {
+      bool key_found = false;
+
+      for (std::uint8_t key = 0; key < keys.size(); ++key) {
+        if (keys[key]) {
+          V[x] = key;
+          key_found = true;
+          break;
+        }
+      }
+
+      if (!key_found) {
+        pc -= 2;
+      }
+    }
+    if ((opcode & 0x00FF) == 0x0015) {
+      delay_timer = V[x];
+    }
+    if ((opcode & 0x00FF) == 0x0018) {
+      sound_timer = V[x];
+    }
+    if ((opcode & 0x00FF) == 0x001E) {
+      I += V[x];
+    }
+    if ((opcode & 0x00FF) == 0x0029) {
+      I = 0x050 + (V[x] * 5);
+    }
+    if ((opcode & 0x00FF) == 0x0033) {
+      const std::uint8_t value = V[x];
+
+      if (I + 2 < memory.size()) {
+        memory[I] = value / 100;
+        memory[I + 1] = (value / 10) % 10;
+        memory[I + 2] = value % 10;
+      } else {
+        running = false;
+      }
+    }
+    if ((opcode & 0x00FF) == 0x0055) {
+      if (static_cast<std::size_t>(I) + x >= memory.size()) {
+        running = false;
+        break;
+      }
+      for (std::size_t i = 0; i <= x; ++i) {
+        memory[I + i] = V[i];
+      }
+    } else if ((opcode & 0x00FF) == 0x0065) {
+      if (static_cast<std::size_t>(I) + x >= memory.size()) {
+        running = false;
+        break;
+      }
+      for (std::size_t i = 0; i <= x; ++i) {
+        V[i] = memory[I + i];
+      }
+    }
+  }
+
   default:
     break;
   }

@@ -332,3 +332,23 @@ void CHIP8::cycle() {
     break;
   }
 }
+
+void CHIP8::setKey(std::uint8_t key, bool pressed) {
+  if (key < keys.size()) {
+    keys[key] = pressed;
+  }
+}
+
+void CHIP8::tickTimers() {
+  if (delay_timer > 0) {
+    --delay_timer;
+  }
+
+  if (sound_timer > 0) {
+    --sound_timer;
+  }
+}
+
+const std::array<std::uint8_t, 64 * 32> &CHIP8::display() const { return gfx; }
+
+bool CHIP8::isRunning() const { return running; }

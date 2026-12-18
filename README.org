@@ -33,18 +33,20 @@ in the 1970s in order to run games on microcomputers such as the
 
 Here follows the bytes for a single program for the CHIP-8
 
+**  Compiling
 
-* TODO Implementation of CHIP-8 emulator in C [4/7]
-The CHIP-8 is made up of the following components:
+#+begin_src shell
+make chip8
+#+end_src
 
-+ [X] Memory
-+ [X] Register
-+ [X] Stack
-+ [X] Timers
-+ [ ] Input
-+ [ ] Display
-+ [ ] Instruction Set
+Run this command to compile the emulator.
 
-To implement CHIP-8 interpreter, you will need to understand
-how to implement each of the components in the programming language
-of your choice.
+** Usage
+
+#+begin_src shell
+./chip8 <Absolute path to the rom file>
+#+end_src
+
+Running this command runs the rom file you installed in the emulator window.
+
+* Implementation
